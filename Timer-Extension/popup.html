@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LOCK IN</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 12px;
+      min-width: 260px;
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .timer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .circle-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    }
+
+    svg {
+      transform: rotate(-90deg);
+    }
+
+    .time-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .mode-label {
+      font-size: 13px;
+      color: #bbbbbb;
+      margin-top: 4px;
+    }
+
+    .inputs {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .inputs label {
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      color: #cccccc;
+    }
+
+    .inputs input {
+      width: 100%;
+      padding: 4px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: 1px solid #333;
+      background: #1e1e1e;
+      color: #ffffff;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      background: #222;
+      color: #ffffff;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button.primary {
+      background: #2e7d32;
+    }
+
+    button.secondary {
+      background: #1565c0;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .status {
+      text-align: center;
+      font-size: 12px;
+      color: #bbbbbb;
+      min-height: 16px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Study Timer</h2>
+
+  <div class="timer-container">
+    <div class="circle-wrapper">
+      <!-- Background circle -->
+      <svg width="150" height="150">
+        <circle
+          cx="75"
+          cy="75"
+          r="70"
+          stroke="#333333"
+          stroke-width="8"
+          fill="none"
+        ></circle>
+
+        <!-- Progress circle -->
+        <circle
+          id="progress-ring"
+          cx="75"
+          cy="75"
+          r="70"
+          stroke="#4caf50"
+          stroke-width="8"
+          fill="none"
+          stroke-linecap="round"
+          stroke-dasharray="439.82"
+          stroke-dashoffset="0"
+        ></circle>
+      </svg>
+
+      <div id="time-display" class="time-text">00:00</div>
+    </div>
+    <div id="mode-label" class="mode-label">Idle</div>
+  </div>
+
+  <div class="inputs">
+    <label>
+      Study (min)
+      <input id="study-minutes" type="number" min="1" value="25">
+    </label>
+    <label>
+      Break (min)
+      <input id="break-minutes" type="number" min="1" value="5">
+    </label>
+  </div>
+
+  <div class="controls">
+    <!-- These two buttons will toggle Start / Pause / Resume -->
+    <button id="start-study" class="primary">Start Study</button>
+    <button id="start-break" class="secondary">Start Break</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Lock in",
+    "version": "1.1",
+    "icons": {
+        "32": "LockIcon.png.png"
+    },
+    "description": "A simple timer that lets you lock in",
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Lock in"
+    },
+    "permissions": ["alarms", "storage"],
+    "background": {
+        "service_worker": "background.js"
+    }
+}
